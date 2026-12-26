@@ -2,8 +2,9 @@ name: Update Duty Pharmacies
 
 on:
   schedule:
-    # Turkiye saati (UTC+3) ile 09:15, 18:10 ve 00:15'te calisir
+    # Turkiye saati (UTC+3) ile 09:15, 13:15, 18:10 ve 00:15'te calisir
     - cron: "15 6 * * *"
+    - cron: "15 10 * * *"
     - cron: "10 15 * * *"
     - cron: "15 21 * * *"
   workflow_dispatch:
