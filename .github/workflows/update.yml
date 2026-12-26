@@ -1,0 +1,35 @@
+name: Update Duty Pharmacies
+
+on:
+  schedule:
+    # Turkiye saati (UTC+3) ile 09:15, 18:10 ve 00:15'te calisir
+    - cron: "15 6 * * *"
+    - cron: "10 15 * * *"
+    - cron: "15 21 * * *"
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu cek
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Bagimliliklari yukle
+        run: pip install requests
+
+      - name: 81 ili guncelle
+        run: python fetch_pharmacies.py
+
+      - name: Degisiklikleri kaydet
+        run: |
+          git config user.name "nobet81-bot"
+          git config user.email "bot@nobet81.local"
+          git add data/
+          git diff --staged --quiet || git commit -m "Update pharmacy data $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push
